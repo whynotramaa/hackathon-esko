@@ -1,0 +1,6 @@
+data
+.e2e
+.next
+node_modules
+*.tsbuildinfo
+.env*

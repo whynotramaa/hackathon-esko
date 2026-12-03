@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS llm_cache (key TEXT PRIMARY KEY, task TEXT NOT NULL, 
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 `;
 
-export const dataDir = () => process.env.BRIEF_DATA_DIR ?? join(/*turbopackIgnore: true*/ process.cwd(), "data");
+export const dataDir = () => process.env.BRIEF_DATA_DIR ?? (process.env.VERCEL ? "/tmp/brief-data" : join(/*turbopackIgnore: true*/ process.cwd(), "data"));
 
 const g = globalThis as unknown as { __briefDb?: DatabaseSync };
 

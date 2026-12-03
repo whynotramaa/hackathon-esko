@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { FileText, Moon, Plus, Settings2, Sun } from "lucide-react";
+import { FileText, Info, Moon, Plus, Settings2, Sun } from "lucide-react";
 import { Mark } from "@/components/sketches";
 import { ModelButton } from "@/components/ai-model";
 import { buttonVariants } from "@/components/ui/button";
@@ -75,6 +75,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <p className="eyebrow px-3 pb-1.5">Workspace</p>
           {item("/", "Briefs", <FileText className="size-[18px]" />, briefsActive)}
           {item("/settings", "Settings", <Settings2 className="size-[18px]" />, path.startsWith("/settings"))}
+          {process.env.NEXT_PUBLIC_DEMO === "1" && item("/deployment", "About this preview", <Info className="size-[18px]" />, path.startsWith("/deployment"))}
         </nav>
 
         {recent.length > 0 && (
@@ -104,6 +105,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="min-w-0 flex-1 lg:py-3 lg:pr-3">
+        {process.env.NEXT_PUBLIC_DEMO === "1" && !path.startsWith("/deployment") && (
+          <Link href="/deployment" className="mb-3 flex items-center gap-3 border-b bg-card px-4 py-3 text-sm transition-colors hover:bg-surface lg:rounded-xl lg:border">
+            <span className="size-2 shrink-0 rounded-full bg-warning" />
+            <span className="min-w-0 flex-1"><span className="font-medium">Preview only.</span> <span className="text-muted-foreground">The backend needs a local machine, so uploads and AI calls may fail here.</span></span>
+            <span className="shrink-0 font-medium underline decoration-foreground/30 underline-offset-4">Why, and how to run it</span>
+          </Link>
+        )}
         <header className="sticky top-0 z-40 flex h-14 items-center gap-1 border-b bg-canvas/90 px-4 backdrop-blur lg:hidden print:hidden">
           <Link href="/" className="mr-3 flex items-center gap-2">
             <Mark className="size-7" />
