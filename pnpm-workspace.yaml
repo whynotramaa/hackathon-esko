@@ -1,5 +1,8 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+  protobufjs: true
+  onnxruntime-node: true
+  esbuild: true
 minimumReleaseAgeExclude:
   - next@16.5.0

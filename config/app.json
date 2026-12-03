@@ -1,0 +1,139 @@
+{
+  "market": "india",
+  "render": {
+    "dpi": 110,
+    "ocrDpi": 200
+  },
+  "ocr": {
+    "minVectorCharsPerPage": 40,
+    "minConfidence": 0.5,
+    "assumedImageDpi": 150
+  },
+  "panels": {
+    "dielineNames": [
+      "dieline",
+      "die line",
+      "die-line",
+      "cutter",
+      "cut",
+      "crease",
+      "fold"
+    ],
+    "nonPrintingLayers": [
+      "dimension",
+      "3d assist",
+      "guide",
+      "info",
+      "notes",
+      "slug",
+      "technical",
+      "measure"
+    ],
+    "gridMm": 1,
+    "minPanelWidthMm": 8,
+    "minPanelAreaMm2": 400,
+    "names": [
+      "Front",
+      "Back",
+      "Left side",
+      "Right side",
+      "Top",
+      "Bottom",
+      "Glue flap"
+    ],
+    "labelAliases": {
+      "Front": [
+        "front panel",
+        "principal display panel",
+        "pdp"
+      ],
+      "Back": [
+        "back panel",
+        "rear panel"
+      ],
+      "Left side": [
+        "left panel",
+        "left side"
+      ],
+      "Right side": [
+        "right panel",
+        "right side"
+      ],
+      "Top": [
+        "top panel",
+        "top flap"
+      ],
+      "Bottom": [
+        "bottom panel",
+        "base panel",
+        "bottom flap"
+      ],
+      "Glue flap": [
+        "glue flap",
+        "glue"
+      ]
+    },
+    "glueFlapMaxWidthMm": 20,
+    "narrowPanelRatio": 0.5
+  },
+  "regions": {
+    "columns": [
+      "left",
+      "centre",
+      "right"
+    ],
+    "rows": [
+      "top",
+      "middle",
+      "bottom"
+    ]
+  },
+  "layout": {
+    "blockGapFactor": 2.2,
+    "lineGapFactor": 0.6
+  },
+  "barcode": {
+    "minBars": 20,
+    "maxBarWidthMm": 1.5,
+    "minBarHeightMm": 8,
+    "heightToleranceMm": 2.5
+  },
+  "graphics": {
+    "minAreaMm2": 60,
+    "mergeGapMm": 3,
+    "ignoreAreaFractionOfPanel": 0.6,
+    "local": {
+      "enabled": true,
+      "model": "Xenova/clip-vit-base-patch32",
+      "minScore": 0.2,
+      "template": "a picture of {}",
+      "labels": [
+        "a fish",
+        "berries",
+        "oats",
+        "nuts",
+        "a bowl of cereal",
+        "a leaf",
+        "a sun",
+        "a cartoon character",
+        "a certification mark",
+        "a recycling symbol",
+        "a vegetarian symbol",
+        "a barcode"
+      ]
+    }
+  },
+  "matching": {
+    "fuzzyThreshold": 0.78,
+    "minQuoteChars": 6
+  },
+  "llm": {
+    "temperature": 0,
+    "retries": 1,
+    "maxElementsPerClassifyCall": 400
+  },
+  "markets": [
+    "india",
+    "us"
+  ]
+}

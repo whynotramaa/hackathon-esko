@@ -1,0 +1,140 @@
+{
+  "rules": [
+    {
+      "id": "quantity.every-occurrence",
+      "when": { "kinds": ["quantity_change"] },
+      "op": "replace_quantity_everywhere",
+      "reason": "Net quantity changes from {from} to {to}; every printed occurrence must match.",
+      "imperialReason": "Imperial equivalent must be recalculated for the new net quantity ({to})."
+    },
+    {
+      "id": "quantity.servings",
+      "when": { "kinds": ["quantity_change"] },
+      "op": "recompute_servings",
+      "role": "servings",
+      "reason": "Servings per pack depend on the net quantity: {newQty} ÷ {serving} serving = {servings}.",
+      "question": "Servings per pack works out to {exact} with the new net quantity. How should it be printed?"
+    },
+    {
+      "id": "quantity.per-pack-nutrition",
+      "when": { "kinds": ["quantity_change"] },
+      "op": "flag_role",
+      "role": "nutrition",
+      "onlyIfPatterns": "nutritionPerPackPatterns",
+      "reason": "Per-pack nutrition values scale with the net quantity.",
+      "question": "The nutrition panel shows per-pack values. Please supply the new per-pack values for {to}."
+    },
+    {
+      "id": "quantity.price",
+      "when": { "kinds": ["quantity_change"] },
+      "op": "flag_role",
+      "role": "price",
+      "answerKey": "price",
+      "reason": "A new pack size normally needs a new MRP; the email does not give one.",
+      "question": "The pack size changes to {to}. What is the new MRP? (The artwork shows \"{text}\".)",
+      "keepOption": "MRP stays the same"
+    },
+    {
+      "id": "quantity.unit-price",
+      "when": { "kinds": ["quantity_change"] },
+      "op": "derive_unit_price",
+      "role": "unit_price",
+      "dependsOn": "quantity.price",
+      "reason": "Unit sale price = MRP ÷ net quantity ({rule})."
+    },
+    {
+      "id": "quantity.numeral-height",
+      "when": { "kinds": ["quantity_change"] },
+      "op": "check_numeral_height",
+      "reason": "Net quantity numerals on the principal display panel must be at least {min} mm high ({panelArea} cm² panel, {reference})."
+    },
+    {
+      "id": "recipe.ingredient-list",
+      "when": { "kinds": ["ingredient_replace", "ingredient_remove", "ingredient_add"] },
+      "op": "edit_ingredient_list",
+      "role": "ingredients",
+      "reason": "Ingredient list must reflect the recipe change ({summary}).",
+      "quidQuestion": "\"{from}\" is declared at {pct}% on the ingredient list. What percentage should \"{to}\" be declared at? Ingredients are listed in descending order by weight, so its position may change.",
+      "addQuestion": "Where in the ingredient list should \"{to}\" go, and at what percentage if declared?"
+    },
+    {
+      "id": "recipe.restrict",
+      "when": { "kinds": ["ingredient_restrict"] },
+      "op": "restrict_ingredient",
+      "role": "ingredients",
+      "reason": "Recipe now uses {to} only.",
+      "conflictQuestion": "The email says the {target} is now \"{to}\" only, but the artwork declares \"{item}\". How should it be declared?"
+    },
+    {
+      "id": "recipe.mentions",
+      "when": { "kinds": ["ingredient_replace", "ingredient_remove", "ingredient_restrict"] },
+      "op": "find_mentions",
+      "excludeRoles": ["ingredients", "nutrition"],
+      "reason": "Copy mentions \"{term}\", which is no longer in the recipe.",
+      "question": "This copy mentions \"{term}\": \"{text}\". What should it say now?"
+    },
+    {
+      "id": "recipe.imagery",
+      "when": { "kinds": ["ingredient_replace", "ingredient_remove"] },
+      "op": "find_imagery",
+      "reason": "Imagery depicts {term}, which is no longer in the recipe.",
+      "question": "This graphic appears to show {label}. The recipe no longer contains {term}. What should happen to it?"
+    },
+    {
+      "id": "recipe.nutrition",
+      "when": { "kinds": ["ingredient_replace", "ingredient_remove", "ingredient_add", "ingredient_restrict"] },
+      "op": "flag_role",
+      "role": "nutrition",
+      "once": true,
+      "reason": "Nutrition values change when the recipe changes ({summary}). Values must come from the product team.",
+      "question": "The recipe changed ({summary}). Please paste the new nutrition values from the product team, or confirm the panel is unchanged.",
+      "keepOption": "Nutrition values are unchanged (lab confirmed)"
+    },
+    {
+      "id": "recipe.allergens",
+      "when": { "kinds": ["ingredient_replace", "ingredient_remove", "ingredient_add", "ingredient_restrict"] },
+      "op": "confirm_role",
+      "role": "allergens",
+      "once": true,
+      "reason": "Allergen statement must be re-confirmed after a recipe change.",
+      "question": "After the recipe change ({summary}), is this allergen statement still correct? \"{text}\""
+    },
+    {
+      "id": "recipe.dietary-claim",
+      "when": { "kinds": ["ingredient_replace", "ingredient_remove"], "fromIn": "animalDerivedIngredients" },
+      "op": "ask_claim",
+      "claim": "vegan",
+      "reason": "{from} is animal-derived; removing it may allow a {claim} claim. Confirmed by user, not assumed.",
+      "question": "{from} was the only obviously animal-derived ingredient being changed. Can the pack now carry a \"{claim}\" claim? Do not say yes unless the whole recipe and the may-contain statement have been checked."
+    },
+    {
+      "id": "copy.remove",
+      "when": { "kinds": ["copy_remove", "copy_replace"] },
+      "op": "locate_copy",
+      "reason": "Email asks for this line to be removed.",
+      "conflictQuestion": "The email quotes \"{quote}\" but the closest line on the artwork is \"{text}\". Is this the line to remove?",
+      "notFoundQuestion": "The email asks to remove \"{quote}\" but no matching line was found on the artwork. Which element is it?"
+    },
+    {
+      "id": "copy.add",
+      "when": { "kinds": ["copy_add", "copy_replace"] },
+      "op": "place_copy",
+      "reason": "New copy from the email.",
+      "question": "Where should the new line \"{to}\" go?"
+    },
+    {
+      "id": "pending.placeholder",
+      "when": { "kinds": ["pending_element"] },
+      "op": "placeholder",
+      "reason": "{target} will be supplied later; keep the space reserved so the layout does not shift.",
+      "newValue": "Placeholder box at the same size and position ({w} × {h} mm), marked \"{target} to follow\". Do not leave blank and do not reuse the old {target}."
+    },
+    {
+      "id": "update.generic",
+      "when": { "kinds": ["element_update"] },
+      "op": "update_element",
+      "reason": "Email asks for {target} to change to {to}.",
+      "question": "Which element on the artwork is \"{target}\"?"
+    }
+  ]
+}

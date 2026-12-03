@@ -1,0 +1,316 @@
+{
+  "changeKinds": [
+    {
+      "id": "quantity_change",
+      "description": "The pack's net quantity (weight or volume) changes. target is what is measured, from and to are the old and new quantities with units."
+    },
+    {
+      "id": "ingredient_replace",
+      "description": "One ingredient is replaced by another. from is the old ingredient, to is the new one."
+    },
+    {
+      "id": "ingredient_restrict",
+      "description": "An ingredient category is narrowed to a specific ingredient (e.g. a blend becomes one source). target is the category, to is the only allowed ingredient."
+    },
+    {
+      "id": "ingredient_remove",
+      "description": "An ingredient is removed with no replacement. from is the ingredient."
+    },
+    {
+      "id": "ingredient_add",
+      "description": "A new ingredient is added. to is the ingredient."
+    },
+    {
+      "id": "copy_remove",
+      "description": "A line of printed copy must be removed. from is the exact line as quoted."
+    },
+    {
+      "id": "copy_add",
+      "description": "New printed copy must be added. to is the exact new copy."
+    },
+    {
+      "id": "copy_replace",
+      "description": "A line of copy is replaced by another. from is the old line, to is the new line, both as quoted."
+    },
+    {
+      "id": "pending_element",
+      "description": "An element will change but its new content is not available yet and must be left as a placeholder. target names the element."
+    },
+    {
+      "id": "element_update",
+      "description": "Any other element changes to a stated new value. target names the element, to is the new value."
+    }
+  ],
+  "roles": [
+    {
+      "id": "ingredients",
+      "label": "Ingredients list",
+      "patterns": [
+        "^\\s*ingredients?\\s*[:\\-]"
+      ]
+    },
+    {
+      "id": "allergens",
+      "label": "Allergen statement",
+      "patterns": [
+        "\\ballergen",
+        "^\\s*contains\\s*:",
+        "\\bmay contain\\b"
+      ]
+    },
+    {
+      "id": "servings",
+      "label": "Serving size / servings per pack",
+      "patterns": [
+        "\\bservings?\\s+per\\s+(pack|container|package)\\b",
+        "\\bserving size\\b"
+      ]
+    },
+    {
+      "id": "nutrition",
+      "label": "Nutrition information",
+      "patterns": [
+        "\\bnutrition(al)?\\s+(information|facts)\\b",
+        "\\b(energy|protein|carbohydrate|sugars|fat|fibre|fiber|sodium)\\b.*\\(\\s*(k?cal|g|mg)\\s*\\)",
+        "\\bper\\s+(100\\s*g|serve|serving)\\b",
+        "%\\s*rda",
+        "\\brda based\\b",
+        "\\bnutrition facts\\b",
+        "%\\s*daily value",
+        "\\btypical values\\b",
+        "\\bamount per serving\\b",
+        "^\\s*calories\\b"
+      ]
+    },
+    {
+      "id": "net_quantity",
+      "label": "Net quantity declaration",
+      "patterns": [
+        "\\bnet\\s*(wt|weight|quantity|qty|vol|contents)\\b"
+      ]
+    },
+    {
+      "id": "unit_price",
+      "label": "Unit sale price",
+      "patterns": [
+        "\\bunit sale price\\b"
+      ]
+    },
+    {
+      "id": "price",
+      "label": "MRP / price",
+      "patterns": [
+        "\\bmrp\\b",
+        "\\bmax(imum)?\\.? retail price\\b"
+      ]
+    },
+    {
+      "id": "manufacturer",
+      "label": "Manufacturer details",
+      "patterns": [
+        "\\bmanufactured\\b",
+        "\\bmarketed by\\b",
+        "\\bpacked by\\b",
+        "\\bproduced by\\b",
+        "\\bdistributed by\\b"
+      ]
+    },
+    {
+      "id": "licence",
+      "label": "Licence number",
+      "patterns": [
+        "\\bfssai\\b.*\\bno\\b",
+        "\\blic\\.?\\s*no\\b"
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Customer care",
+      "patterns": [
+        "\\bcustomer care\\b",
+        "@[\\w.-]+\\.\\w+"
+      ]
+    },
+    {
+      "id": "storage",
+      "label": "Storage / shelf life",
+      "patterns": [
+        "\\bbest before\\b",
+        "\\bstore in\\b",
+        "\\breseal\\b",
+        "\\bbatch no\\b",
+        "\\bcool,? dry place\\b"
+      ]
+    },
+    {
+      "id": "usage",
+      "label": "Usage / serving suggestion",
+      "patterns": [
+        "\\bserving suggestion\\b"
+      ]
+    },
+    {
+      "id": "claim",
+      "label": "Claim or callout",
+      "patterns": [
+        "\\bhigh (fibre|fiber|protein)\\b",
+        "\\bno (added|artificial)\\b",
+        "\\bvegan\\b",
+        "\\bgluten[- ]free\\b",
+        "\\bsweetened with\\b",
+        "\\bsuitable for vegans?\\b",
+        "\\bcertified (organic|vegan)\\b",
+        "\\borganic\\b",
+        "\\bgmo[- ]free\\b",
+        "\\bno added sugar\\b",
+        "\\boven baked\\b"
+      ]
+    },
+    {
+      "id": "brand",
+      "label": "Brand name / logo",
+      "patterns": []
+    },
+    {
+      "id": "product_name",
+      "label": "Product name",
+      "patterns": []
+    },
+    {
+      "id": "descriptor",
+      "label": "Product descriptor",
+      "patterns": []
+    },
+    {
+      "id": "tagline",
+      "label": "Tagline / marketing line",
+      "patterns": []
+    },
+    {
+      "id": "barcode",
+      "label": "Barcode",
+      "patterns": []
+    },
+    {
+      "id": "body_copy",
+      "label": "Body copy",
+      "patterns": []
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "patterns": []
+    },
+    {
+      "id": "imagery",
+      "label": "Imagery / illustration",
+      "patterns": []
+    },
+    {
+      "id": "regulatory_mark",
+      "label": "Regulatory mark",
+      "patterns": []
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "patterns": []
+    }
+  ],
+  "animalDerivedIngredients": [
+    "honey",
+    "milk",
+    "butter",
+    "ghee",
+    "egg",
+    "gelatin",
+    "gelatine",
+    "whey",
+    "casein",
+    "cream",
+    "cheese",
+    "yogurt",
+    "yoghurt",
+    "lard",
+    "fish",
+    "anchovy",
+    "beeswax",
+    "carmine",
+    "lanolin"
+  ],
+  "dietaryClaims": [
+    {
+      "id": "vegan",
+      "label": "Vegan",
+      "patterns": [
+        "\\bvegans?\\b",
+        "\\bplant[- ]based\\b"
+      ]
+    }
+  ],
+  "textEquivalences": [
+    [
+      "&",
+      "and"
+    ],
+    [
+      "’",
+      "'"
+    ],
+    [
+      "‘",
+      "'"
+    ],
+    [
+      "“",
+      "\""
+    ],
+    [
+      "”",
+      "\""
+    ],
+    [
+      "–",
+      "-"
+    ],
+    [
+      "—",
+      "-"
+    ]
+  ],
+  "ingredientListPrefix": "^\\s*ingredients?\\s*[:\\-]\\s*",
+  "quidPattern": "\\(\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*\\)",
+  "nutritionPerPackPatterns": [
+    "\\bper\\s+pack\\b"
+  ],
+  "servingSizePatterns": [
+    "serving size\\s*[:\\-]?\\s*(?:\\d+\\s*[a-z]+\\s*)?\\(?\\s*(\\d+(?:\\.\\d+)?)\\s*([a-zA-Z]+)?",
+    "per serv(?:e|ing)\\s*\\(\\s*(\\d+(?:\\.\\d+)?)\\s*([a-zA-Z]+)\\s*\\)"
+  ],
+  "servingsPerPackPatterns": [
+    "servings per (?:pack|container|package)\\s*[:\\-]?\\s*(?:about\\s*|approx\\.?\\s*)?(\\d+(?:\\.\\d+)?)",
+    "(?:about\\s*|approx\\.?\\s*)?(\\d+(?:\\.\\d+)?)\\s*servings per (?:pack|container|package)"
+  ],
+  "specFields": {
+    "barcode": [
+      "upc",
+      "barcode",
+      "gtin",
+      "ean"
+    ],
+    "netQuantity": [
+      "net weight",
+      "package size",
+      "net quantity",
+      "net wt"
+    ],
+    "ignore": [
+      "notes",
+      "status",
+      "label identifier",
+      "bpn",
+      "last edited",
+      "last published"
+    ]
+  }
+}

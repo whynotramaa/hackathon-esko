@@ -1,0 +1,146 @@
+{
+  "id": "us",
+  "name": "United States",
+  "regulations": [
+    "21 CFR 101 (FDA food labeling)",
+    "Fair Packaging and Labeling Act"
+  ],
+  "quantities": [
+    {
+      "id": "g",
+      "dimension": "mass",
+      "aliases": [
+        "g",
+        "gm",
+        "gms",
+        "gram",
+        "grams",
+        "G"
+      ],
+      "toBase": 1
+    },
+    {
+      "id": "kg",
+      "dimension": "mass",
+      "aliases": [
+        "kg",
+        "kgs",
+        "kilogram",
+        "kilograms"
+      ],
+      "toBase": 1000
+    },
+    {
+      "id": "mg",
+      "dimension": "mass",
+      "aliases": [
+        "mg"
+      ],
+      "toBase": 0.001
+    },
+    {
+      "id": "oz",
+      "dimension": "mass",
+      "aliases": [
+        "oz",
+        "ounce",
+        "ounces"
+      ],
+      "toBase": 28.349523125,
+      "imperial": true,
+      "decimals": 1
+    },
+    {
+      "id": "lb",
+      "dimension": "mass",
+      "aliases": [
+        "lb",
+        "lbs",
+        "pound",
+        "pounds"
+      ],
+      "toBase": 453.59237,
+      "imperial": true,
+      "decimals": 2
+    },
+    {
+      "id": "ml",
+      "dimension": "volume",
+      "aliases": [
+        "ml",
+        "mL",
+        "millilitre",
+        "milliliter"
+      ],
+      "toBase": 1
+    },
+    {
+      "id": "l",
+      "dimension": "volume",
+      "aliases": [
+        "l",
+        "L",
+        "litre",
+        "liter",
+        "ltr"
+      ],
+      "toBase": 1000
+    },
+    {
+      "id": "fl oz",
+      "dimension": "volume",
+      "aliases": [
+        "fl oz",
+        "fl. oz"
+      ],
+      "toBase": 29.5735,
+      "imperial": true,
+      "decimals": 1
+    }
+  ],
+  "currency": {
+    "symbols": [
+      "$",
+      "USD"
+    ],
+    "decimals": 2
+  },
+  "unitSalePrice": null,
+  "netQuantityNumeralHeight": {
+    "reference": "21 CFR 101.105",
+    "capHeightRatio": 0.72,
+    "bands": [
+      {
+        "maxPanelAreaCm2": 32.26,
+        "minHeightMm": 1.6
+      },
+      {
+        "maxPanelAreaCm2": 161.3,
+        "minHeightMm": 3.2
+      },
+      {
+        "maxPanelAreaCm2": 645.2,
+        "minHeightMm": 4.8
+      },
+      {
+        "maxPanelAreaCm2": 2580.6,
+        "minHeightMm": 6.4
+      },
+      {
+        "maxPanelAreaCm2": null,
+        "minHeightMm": 12.7
+      }
+    ],
+    "principalPanel": "Front",
+    "requireOnPrincipalPanel": true,
+    "requiredUnitSystems": [
+      "metric",
+      "imperial"
+    ],
+    "placement": "bottom 30% of the principal display panel",
+    "declarationFormat": "NET WT {imperial} ({metric})"
+  },
+  "dietaryClaimAuthorities": {
+    "vegan": "Third-party vegan certification (e.g. the certifier whose mark is printed) must approve the new recipe before the mark stays."
+  }
+}

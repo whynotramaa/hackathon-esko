@@ -1,0 +1,10 @@
+{
+  "changes": [
+    { "kind": "quantity_change", "target": "net weight", "from": "480 g", "to": "600 g", "quote": "we are moving Berry Crunch from 480 g to 600 g from the next production run", "summary": "Pack size changes from 480 g to 600 g." },
+    { "kind": "ingredient_restrict", "target": "oil", "from": null, "to": "sunflower oil", "quote": "the oil is now sunflower oil only", "summary": "Oil becomes sunflower oil only." },
+    { "kind": "ingredient_replace", "target": "honey", "from": "honey", "to": "date syrup", "quote": "we are replacing the honey with date syrup", "summary": "Honey is replaced with date syrup." },
+    { "kind": "copy_remove", "target": "marketing line", "from": "Start tapping, swishing & shaking your tail fins!", "to": null, "quote": "Please remove the line \"Start tapping, swishing & shaking your tail fins!\"", "summary": "Remove the tail-fins line." },
+    { "kind": "copy_add", "target": "marketing line", "from": null, "to": "Berry good mornings start with a splash of crunch", "quote": "marketing is replacing it with new copy \"Berry good mornings start with a splash of crunch\"", "summary": "Add the new marketing line." },
+    { "kind": "pending_element", "target": "barcode", "from": null, "to": null, "quote": "The new barcode is coming from the GS1 team next week, so leave that empty for now.", "summary": "Barcode pending from GS1; leave a placeholder." }
+  ]
+}

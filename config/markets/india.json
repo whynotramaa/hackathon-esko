@@ -1,0 +1,160 @@
+{
+  "id": "india",
+  "name": "India",
+  "regulations": [
+    "FSSAI (Labelling and Display) Regulations, 2020",
+    "Legal Metrology (Packaged Commodities) Rules, 2011"
+  ],
+  "quantities": [
+    {
+      "id": "g",
+      "dimension": "mass",
+      "aliases": [
+        "g",
+        "gm",
+        "gms",
+        "gram",
+        "grams",
+        "G"
+      ],
+      "toBase": 1
+    },
+    {
+      "id": "kg",
+      "dimension": "mass",
+      "aliases": [
+        "kg",
+        "kgs",
+        "kilogram",
+        "kilograms"
+      ],
+      "toBase": 1000
+    },
+    {
+      "id": "mg",
+      "dimension": "mass",
+      "aliases": [
+        "mg"
+      ],
+      "toBase": 0.001
+    },
+    {
+      "id": "oz",
+      "dimension": "mass",
+      "aliases": [
+        "oz",
+        "ounce",
+        "ounces"
+      ],
+      "toBase": 28.349523125,
+      "imperial": true,
+      "decimals": 1
+    },
+    {
+      "id": "lb",
+      "dimension": "mass",
+      "aliases": [
+        "lb",
+        "lbs",
+        "pound",
+        "pounds"
+      ],
+      "toBase": 453.59237,
+      "imperial": true,
+      "decimals": 2
+    },
+    {
+      "id": "ml",
+      "dimension": "volume",
+      "aliases": [
+        "ml",
+        "mL",
+        "millilitre",
+        "milliliter"
+      ],
+      "toBase": 1
+    },
+    {
+      "id": "l",
+      "dimension": "volume",
+      "aliases": [
+        "l",
+        "L",
+        "litre",
+        "liter",
+        "ltr"
+      ],
+      "toBase": 1000
+    },
+    {
+      "id": "fl oz",
+      "dimension": "volume",
+      "aliases": [
+        "fl oz",
+        "fl. oz"
+      ],
+      "toBase": 29.5735,
+      "imperial": true,
+      "decimals": 1
+    }
+  ],
+  "currency": {
+    "symbols": [
+      "Rs.",
+      "Rs",
+      "₹",
+      "INR"
+    ],
+    "decimals": 2
+  },
+  "unitSalePrice": {
+    "reference": "Legal Metrology (Packaged Commodities) Rules, 2011, Rule 6(1)(e) as amended 2022",
+    "bands": [
+      {
+        "maxBaseQty": 1000,
+        "perBaseQty": 1,
+        "label": "per g",
+        "volumeLabel": "per ml"
+      },
+      {
+        "maxBaseQty": null,
+        "perBaseQty": 1000,
+        "label": "per kg",
+        "volumeLabel": "per l"
+      }
+    ]
+  },
+  "netQuantityNumeralHeight": {
+    "reference": "Legal Metrology (Packaged Commodities) Rules, 2011, Rule 7(2)",
+    "capHeightRatio": 0.72,
+    "bands": [
+      {
+        "maxPanelAreaCm2": 100,
+        "minHeightMm": 1
+      },
+      {
+        "maxPanelAreaCm2": 500,
+        "minHeightMm": 2
+      },
+      {
+        "maxPanelAreaCm2": 2500,
+        "minHeightMm": 4
+      },
+      {
+        "maxPanelAreaCm2": 5000,
+        "minHeightMm": 6
+      },
+      {
+        "maxPanelAreaCm2": null,
+        "minHeightMm": 8
+      }
+    ],
+    "principalPanel": "Front",
+    "requireOnPrincipalPanel": true,
+    "requiredUnitSystems": [
+      "metric"
+    ],
+    "declarationFormat": "Net Quantity: {metric}"
+  },
+  "dietaryClaimAuthorities": {}
+}

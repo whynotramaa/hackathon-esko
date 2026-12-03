@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  serverExternalPackages: ["mupdf", "@huggingface/transformers", "ppu-paddle-ocr", "onnxruntime-node", "exceljs", "playwright-core", "@siwc/local", "@google/genai"],
   turbopack: {
     rules: {
       "*.css": {
